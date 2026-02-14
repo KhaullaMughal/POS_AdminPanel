@@ -1,0 +1,313 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #1e1e2f;
+  color: #fff;
+  padding: 20px;
+  transition: width 0.3s ease, transform 0.4s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 1000;
+}
+
+.sidebar h2.logo {
+  font-size: 2rem;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 15px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background: #4b7bec;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar.collapsed h2.logo,
+.sidebar.collapsed ul li span {
+  display: none;
+}
+
+.sidebar.collapsed ul li {
+  text-align: center;
+  padding: 15px 5px;
+}
+
+.main {
+  margin-left: 250px;
+  flex: 1;
+  background: #f4f6f8;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed + .main {
+  margin-left: 70px;
+}
+
+.topbar {
+  background: #fff;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+}
+
+#toggleBtn {
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.content {
+  padding: 20px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.main-section {
+  background-color: white;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  height: 250px;
+  width: 250px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card p {
+  padding: 12px;
+  font-weight: 600;
+}
+
+.invoice-container,
+.items-container,
+.customers-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.invoice-table thead th {
+padding: 30px;
+}
+.invoice-table tbody tr td{
+  padding: 30px;
+}
+
+table {
+  width: 100%;
+  min-width: 700px;          /* ← forces horizontal scroll on small screens */
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+.items-table img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 6px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.add-item-btn {
+  background: #4b7bec;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ────────────────────────────────────────
+   RESPONSIVE RULES – minimal changes only
+──────────────────────────────────────── */
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+  .main {
+    margin-left: 220px;
+  }
+  .sidebar.collapsed {
+    width: 70px;
+  }
+  .sidebar.collapsed + .main {
+    margin-left: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    transition: transform 0.35s ease;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .sidebar.collapsed {
+    width: 280px;           /* no icon-only mode on mobile */
+    transform: translateX(-100%);
+  }
+
+  .main {
+    margin-left: 0 !important;
+  }
+
+  .main-section {
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .card {
+    width: 48%;
+    height: auto;
+    min-height: 220px;
+  }
+
+  .card img {
+    height: 160px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .invoice-container,
+  .items-container,
+  .customers-container {
+    padding: 16px;
+  }
+
+  .items-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 100%;
+  }
+
+  .card img {
+    height: 180px;
+  }
+
+  .modal-content {
+    padding: 16px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .add-item-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // ── Sidebar Toggle ───────────────────────────────────────────────
+  
   const toggleBtn = document.getElementById("toggleBtn");
   const sidebar   = document.getElementById("sidebar");
 
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ── Page Navigation ───────────────────────────────────────────────
+
   const menuItems = document.querySelectorAll("#menu li[data-target]");
   const pages     = document.querySelectorAll(".page");
 
@@ -25,14 +25,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const target = item.dataset.target;
       document.getElementById(target)?.classList.add("active");
 
-      // Optional: close sidebar on mobile after click
       if (window.innerWidth <= 768) {
         sidebar.classList.remove("active");
       }
     });
   });
 
-  // ── Add Item Modal ────────────────────────────────────────────────
   const addItemBtn     = document.querySelector(".add-item-btn");
   const itemModal      = document.getElementById("itemModal");
   const closeItemModal = document.getElementById("closeItemModal");
@@ -52,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Close when clicking outside modal content
   if (itemModal) {
     itemModal.addEventListener("click", (e) => {
       if (e.target === itemModal) {
@@ -61,11 +58,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ── Future features go here ──────────────────────────────────────
-  // Example: Logout button
-  // document.querySelector(".logout").addEventListener("click", () => {
-  //   alert("Logging out...");
-  //   // window.location = "login.html";  or clear localStorage, etc.
-  // });
 
 });

@@ -149,7 +149,7 @@ padding: 30px;
 
 table {
   width: 100%;
-  min-width: 700px;          /* ← forces horizontal scroll on small screens */
+  min-width: 700px;         
   border-collapse: collapse;
 }
 
@@ -215,9 +215,7 @@ th {
   white-space: nowrap;
 }
 
-/* ────────────────────────────────────────
-   RESPONSIVE RULES – minimal changes only
-──────────────────────────────────────── */
+
 
 @media (max-width: 992px) {
   .sidebar {
@@ -250,7 +248,7 @@ th {
   }
 
   .sidebar.collapsed {
-    width: 280px;           /* no icon-only mode on mobile */
+    width: 280px;          
     transform: translateX(-100%);
   }
 
@@ -310,4 +308,5 @@ th {
     width: 100%;
     text-align: center;
   }
+
 }
